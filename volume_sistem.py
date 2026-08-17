@@ -1,17 +1,25 @@
 import serial
+import re
 from ctypes import cast, POINTER
 from comtypes import CLSCTX_ALL
 from pycaw.pycaw import AudioUtilities, ISimpleAudioVolume
 
-PORT = 'COM5'
-BAUDRATE = 115200
+port = input("Select a port (Default = COM5):")
+if re.search("COM[0-9]", port) == None:
+    port = 'COM5'
+
+baudrateStr = input("Select a baudrate (Default = 9600):")
+if baudrateStr.isnumeric():
+    baudrate = int(baudrateStr)
+else:
+    baudrate = 9600
 
 #  Objects
-ser = serial.Serial(port=PORT, baudrate=BAUDRATE)
+ser = serial.Serial(port=port, baudrate=baudrate)
 device = AudioUtilities.GetSpeakers()
 volume = device.EndpointVolume
 
-print(f"Sart reading from serial port {PORT}")
+print(f"Sart reading from serial port {port}")
 
 while True:
     if (ser.in_waiting > 0) :
