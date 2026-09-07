@@ -1,9 +1,16 @@
 import serial
+import serial.tools.list_ports
 import re
 import sys
 from ctypes import cast, POINTER
 from comtypes import CLSCTX_ALL
 from pycaw.pycaw import AudioUtilities, ISimpleAudioVolume
+
+
+comPorts = serial.tools.list_ports.comports()
+
+for port, description, hwid in sorted(comPorts):
+    print(f"Port name: {port}\n Description: {description}\n Hwid: {hwid}\n")
 
 port = input("Select a port (Default = COM5):")
 if re.search("COM[0-9]", port) == None:
