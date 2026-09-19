@@ -1,13 +1,17 @@
 #include <Arduino.h>
 
+
+#define MAX_BRIGHTNESS 130
+#define MIN_BRIGHTNESS 0
+
 // INPUT
 #define SA 5
 #define SB 6
 #define SW 7
 
 // OUTPUT
-#define RED A5
-#define GREEN A4
+#define GREEN A5
+#define RED A4
 #define BLUE A3
 
 
@@ -41,7 +45,6 @@ void setup() {
 
 void loop() {
     setVolumeValue();
-    setRGBColor();
 }
 
 
@@ -67,24 +70,26 @@ void setVolumeValue(void) {
 
     if (volume != last_volume) {
         Serial.println(volume);
+        setRGBColor();
         last_volume = volume;
     }
 }
 
 void setRGBColor(void) {
+
     if (volume >= 0 && volume < 33 && color != 1) {
-        analogWrite(BLUE, 255);
-        analogWrite(GREEN, 0);
-        analogWrite(RED, 0);
+        analogWrite(BLUE, MAX_BRIGHTNESS);
+        analogWrite(RED, MIN_BRIGHTNESS);
     } else if (volume >= 33 && volume < 66 && color != 2) {
-        analogWrite(BLUE, 0);
-        analogWrite(GREEN, 255);
-        analogWrite(RED, 0);
+        analogWrite(BLUE, MAX_BRIGHTNESS);
+        analogWrite(RED, MAX_BRIGHTNESS);
     } else if (volume >= 66 && volume <= 100 && color != 3) {
-        analogWrite(BLUE, 0);
-        analogWrite(GREEN, 0);
-        analogWrite(RED, 255);
+        analogWrite(BLUE, MIN_BRIGHTNESS);
+        analogWrite(RED, MAX_BRIGHTNESS);
     }
 }
+
+
+
 
 
