@@ -5,6 +5,7 @@ import sys
 from ctypes import cast, POINTER
 from comtypes import CLSCTX_ALL
 from pycaw.pycaw import AudioUtilities, ISimpleAudioVolume
+import keyboard as kb
 
 
 comPorts = serial.tools.list_ports.comports()
@@ -36,8 +37,12 @@ while True:
         valueStr = valueStr.strip()
 
         if valueStr.isnumeric():
-            valueInt = int(valueStr)
-            soundLevel = float(valueInt) / 100
-            volume.SetMasterVolumeLevelScalar(soundLevel, None)
+
+            if valueStr == "-1":
+                kb.press_and_release("play/pause")
+            else:
+                valueInt = int(valueStr)
+                soundLevel = float(valueInt) / 100
+                volume.SetMasterVolumeLevelScalar(soundLevel, None)
 
 
