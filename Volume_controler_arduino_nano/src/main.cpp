@@ -3,11 +3,12 @@
 
 #define MAX_BRIGHTNESS 130
 #define MIN_BRIGHTNESS 0
+#define BUTTON_DEBOUNCE 200
 
 // INPUT
 #define SA 5
 #define SB 6
-#define SW 7
+#define SW 3
 
 // OUTPUT
 #define GREEN A5
@@ -21,6 +22,11 @@ volatile int last_volume = 0;
 volatile int color = 0;
 volatile int sa_state = 0;
 volatile int sa_last_state = 0;
+volatile bool button_press = false;
+volatile int last_press = 0;
+
+// Interrupts
+void isr_button();
 
 // Functions
 void setVolumeValue(void);
@@ -35,8 +41,9 @@ void setup() {
     // Input
     pinMode(SA, INPUT);
     pinMode(SB, INPUT);
-    pinMode(SW, INPUT);
-    
+    pinMode(SW, INPUT_PULLUP);
+
+    attachInterrupt(digitalPinToInterrupt(SW), isr_button, FALLING);
 
     // Output
     pinMode(RED, OUTPUT);
@@ -47,7 +54,26 @@ void setup() {
 
 void loop() {
     setVolumeValue();
+
+    noInterrupts();
+    bool button_press_copy = button_press;
+    button_press = false;
+    interrupts();
+
+    int press_time = millis();
+
+    if (button_press_copy == true && press_time - last_press > BUTTON_DEBOUNCE) {
+        Serial.println("201");
+        last_press = millis();
+    }
 }
+
+
+// ISR
+void isr_button() {
+    button_press = true;
+}
+
 
 void setVolumeValue(void) {
     sa_state = digitalRead(SA); 
