@@ -1,5 +1,5 @@
 #include <Arduino.h>
-
+#include <util/atomic.h>
 
 #define MAX_BRIGHTNESS 130
 #define MIN_BRIGHTNESS 0
@@ -27,6 +27,7 @@ void setVolumeValue(void);
 void setRGBColor(void);
 
 
+
 void setup() {
     Serial.begin(9600);
 
@@ -35,6 +36,7 @@ void setup() {
     pinMode(SA, INPUT);
     pinMode(SB, INPUT);
     pinMode(SW, INPUT);
+    
 
     // Output
     pinMode(RED, OUTPUT);
@@ -46,7 +48,6 @@ void setup() {
 void loop() {
     setVolumeValue();
 }
-
 
 void setVolumeValue(void) {
     sa_state = digitalRead(SA); 

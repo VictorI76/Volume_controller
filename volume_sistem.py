@@ -38,7 +38,9 @@ while True:
 
         if valueStr.isnumeric():
 
-            if valueStr == "-1":
+            print(valueStr)
+
+            if valueStr == "201":
                 kb.press_and_release("play/pause")
             else:
                 valueInt = int(valueStr)
